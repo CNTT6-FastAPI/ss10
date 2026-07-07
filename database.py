@@ -2,7 +2,7 @@
 # Dùng thư viện sqlalchemy giúp kết nối với mysql
 # Tải thu viện về - pip3 install sqlalchemy
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
 
 # Bước 1: Cấu hình connection tới Database
 DATABASE_URL = "mysql+pymysql://root:123456@localhost:3306/school_db"
@@ -17,6 +17,8 @@ LocalSession = sessionmaker(
     bind = engine
 )
 
+Base = declarative_base()
+
 # Bước 4: Tạo hàm để gọi dữ liệu khởi chạy
 def get_db():
     try:
@@ -24,4 +26,3 @@ def get_db():
         yield db
     finally:
         db.close()
-        
